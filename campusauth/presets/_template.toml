@@ -1,0 +1,38 @@
+# 学校预设模板：复制成 <你的学校>.toml 放进 presets/ 即可
+# 字段说明见 docs/adding-a-school.md
+#
+# 最小步骤：
+#   1) 连上校园网（未认证状态），浏览器打开任意 http 网站，会跳到认证页
+#   2) 按 F12 -> Network，照着登录请求填下面的 adapter_options
+#   3) campusauth detect 看能否识别；把 adapter 设成 "generic" 最稳
+
+name = "你的学校名称"
+adapter = "auto"            # auto / srun / ruijie / generic
+portal_base = ""            # 留空自动发现；知道就填 http://1.2.3.4 这种
+default_userid = ""
+
+[network]
+interface = "WLAN"
+profiles = ["你的校园网SSID"]
+match = ""
+
+[adapter_options]
+# ---------------- 深澜（srun）通常留空 ----------------
+# 如果开了 RSA，代码会读门户下发的 modulus，无需配置
+
+# ---------------- 自定义协议（generic）示例 ----------------
+# 只在 adapter = "generic" 时使用；{} 里是内置变量：
+# {portal_base} {userid} {password} {wlanuserip} {wlanacname} {wlanacip}
+# {mac} {vlan} {ssid} {version}
+#
+# method = "POST"
+# login_url = "{portal_base}/login"
+#
+# [adapter_options.fields]
+# username = "{userid}"
+# password = "{password}"
+# ip = "{wlanuserip}"
+#
+# [adapter_options.success]
+# json_path = "code"        # 从返回 JSON 里取哪个字段判断成功
+# equals = "0"              # 该字段等于什么算成功

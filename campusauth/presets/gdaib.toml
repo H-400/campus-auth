@@ -1,0 +1,25 @@
+# 示例学校预设：广东农工商职业技术学院（深澜 Srun 门户）
+# 这是本项目作者真实跑通并验证过的门户类型，所以拿它当模板最有参考价值。
+#
+# 注意：SSID 与门户地址已脱敏（不暴露作者宿舍楼栋/网段）。你们学校的真实值这样拿：
+#   1) 连着校园网跑 `campusauth setup`，它会自动扫描当前 SSID 写成草稿预设，直接用即可；
+#   2) 或者手填下面的 [network].profiles / match，以及 portal_base。
+#
+# 贡献自己学校的预设时，复制本文件改名，再按 docs/adding-a-school.md 填写。
+
+name = "广东农工商职业技术学院"
+adapter = "srun"
+portal_base = ""            # 留空 = 由网关劫持地址自动发现；已知时可写 http://<portal-ip>
+default_userid = ""         # 可选：填了以后 setup 会把它作为账号默认值
+
+[network]
+interface = "WLAN"          # Windows 网卡名，一般是 WLAN；Linux 常见 wlan0
+profiles = [                # 校园 Wi-Fi 名称，按优先级尝试（占位，改成本校真实 SSID）
+  "CAMPUS-WIFI-5G",
+  "CAMPUS-WIFI",
+]
+match = "CAMPUS-WIFI-"      # 前缀匹配，自动发现本机所有同系列 SSID（含 2.4G）
+
+[adapter_options]
+# 深澜 plain 模式不需要额外参数。
+# 如果你们学校开了 authByRas，代码会自动读取门户下发的 modulus 并加密，无需这里配置。

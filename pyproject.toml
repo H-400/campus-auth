@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "campusauth"
+version = "0.1.0"
+description = "通用校园网自动认证工具：开机自动连接 Wi-Fi 并通过校园门户认证，支持多厂商门户与自定义适配。"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "campusauth contributors" }]
+keywords = ["campus-network", "captive-portal", "srun", "ruijie", "auto-login", "networking"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Internet",
+  "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/H-400/campus-auth"
+Repository = "https://github.com/H-400/campus-auth"
+Issues = "https://github.com/H-400/campus-auth/issues"
+Changelog = "https://github.com/H-400/campus-auth/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+campusauth = "campusauth.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["campusauth"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"

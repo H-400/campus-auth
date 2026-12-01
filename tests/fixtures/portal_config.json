@@ -1,0 +1,12 @@
+{
+  "authByRas": false,
+  "portalForm": {"mac": "aa:bb:cc:00:11:22", "vlan": "2406", "wlanacname": "AC-NORTH", "wlanuserip": "10.0.0.66"},
+  "portalconfig": {
+    "id": 4,
+    "timestamp": 1796104732384,
+    "uuid": "34e69a94-9833-4fd1-84ed-f93814f2cd8f",
+    "logoutgourl": "/portal/usertemp_computer/ngs-pc/logout.html",
+    "title": "示例大学"
+  },
+  "serverForm": {"portalVer": 0, "serverip": "10.0.0.1", "servername": "AC-NORTH"}
+}

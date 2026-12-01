@@ -1,0 +1,24 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- 本地运行数据（绝不提交）---
+config.toml
+credentials.dat
+*.log
+logs/
+
+# --- 编辑器 / 系统 ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
