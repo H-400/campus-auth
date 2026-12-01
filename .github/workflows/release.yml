@@ -11,6 +11,9 @@ permissions:
 jobs:
   windows-exe:
     runs-on: windows-latest
+    env:
+      # runner 的默认控制台编码是 cp1252/cp437，Python 打印中文会直接抛 UnicodeEncodeError
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

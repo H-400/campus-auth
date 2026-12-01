@@ -26,6 +26,18 @@ DOCS = Path("packaging") / "使用说明.txt"
 DOCS_IN_ZIP = "使用说明.txt"
 
 
+def _print(text: str) -> None:
+    """CI 上的陷阱：GitHub Actions 的 Windows runner 里 sys.stdout 是 cp1252/cp437，
+    直接 print 中文会抛 UnicodeEncodeError，整个步骤以 1 秒失败收场。
+    这里强制按 UTF-8 输出（非 UTF-8 终端时降级成替换符，至少不会崩）。
+    """
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
+    print(text)
+
+
 def main(tag: str) -> int:
     if not EXE.is_file():
         raise SystemExit(f"没找到 {EXE}，先跑 PyInstaller")
@@ -38,7 +50,7 @@ def main(tag: str) -> int:
         archive.write(DOCS, DOCS_IN_ZIP)
 
     size = target.stat().st_size / 1024 / 1024
-    print(f"已生成 {target}（{size:.2f} MB，内含 campusauth.exe + {DOCS_IN_ZIP}）")
+    _print(f"已生成 {target}（{size:.2f} MB，内含 campusauth.exe + {DOCS_IN_ZIP}）")
     return 0
 
 
