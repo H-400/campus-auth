@@ -20,6 +20,14 @@
 - 开源前脱敏：预设、文档与测试 fixture 里的真实 Wi-Fi 名、门户内网 IP、本机 IP、设备 MAC
   全部换成示例值（`CampusNet-*` / `10.0.0.x` / `aa:bb:cc:00:11:22`）
 
+## [0.1.1] - 2026-12-01
+
+### Fixed
+- **普通用户装不上开机自启**：`schtasks /create /sc ONLOGON` 需要管理员权限，非管理员会得到
+  「拒绝访问」（真实用户反馈）。现在 `install-service` 在计划任务被拒时自动退回
+  「启动文件夹 + 隐藏窗口 VBS」，无需任何权限即可开机自启；`uninstall-service` 两条路都清理，
+  `status` / `doctor` 会报告当前实际用的是哪一种
+
 ## [0.1.0] - 2026-12-01
 
 ### Added

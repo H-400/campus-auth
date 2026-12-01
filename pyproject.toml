@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "campusauth"
-version = "0.1.0"
+version = "0.1.1"
 description = "通用校园网自动认证工具：开机自动连接 Wi-Fi 并通过校园门户认证，支持多厂商门户与自定义适配。"
 readme = "README.md"
 requires-python = ">=3.11"

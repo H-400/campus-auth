@@ -26,6 +26,8 @@ jobs:
           .\dist\campusauth.exe --help
       - name: 附上使用说明
         run: Copy-Item packaging\使用说明.txt dist\
+      - name: 打发布 zip（用 Python，绕开 Windows 代码页问题）
+        run: python packaging/make_release.py $env:GITHUB_REF_NAME
       - name: 上传构建产物
         uses: actions/upload-artifact@v4
         with:
@@ -35,15 +37,16 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
-        # 用 gh 而不是 softprops/action-gh-release：后者会把中文文件名上传成 default.txt，
-        # 只把 label 设成中文；gh release upload 会保留原始文件名。
+        # 对外只暴露 ASCII 文件名：GitHub 会把中文附件名改写成 default.txt，
+        # 所以说明文档放在 zip 里（zip 内部保留《使用说明.txt》）。
         run: |
           gh release delete-asset $env:GITHUB_REF_NAME default.txt --yes 2>$null
           gh release view $env:GITHUB_REF_NAME *> $null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload $env:GITHUB_REF_NAME "dist\campusauth.exe" "dist\使用说明.txt" --clobber
+            gh release upload $env:GITHUB_REF_NAME `
+              "dist\campusauth.exe" "dist\campusauth-$env:GITHUB_REF_NAME-win64.zip" --clobber
           } else {
             gh release create $env:GITHUB_REF_NAME --title $env:GITHUB_REF_NAME `
               --notes-file packaging\release-notes.md --latest `
-              "dist\campusauth.exe" "dist\使用说明.txt"
+              "dist\campusauth.exe" "dist\campusauth-$env:GITHUB_REF_NAME-win64.zip"
           }

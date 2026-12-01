@@ -104,6 +104,7 @@ campusauth setup
 campusauth login
 
 # 4. 安装开机自启（计划任务，登录后 20 秒启动）
+#    普通用户跑 schtasks 会被「拒绝访问」，此时会自动改用启动文件夹方式，效果相同
 campusauth install-service
 
 # 5. 随时体检

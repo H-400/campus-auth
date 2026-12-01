@@ -12,4 +12,4 @@
 想读懂这个项目，请先看 docs/learning-guide.md。
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
